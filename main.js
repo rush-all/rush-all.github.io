@@ -26,6 +26,7 @@ class HexCompareApp {
         
         file1Input.addEventListener('change', (e) => this.handleFileSelect(e, 1));
         dropZone1.addEventListener('click', () => file1Input.click());
+        dropZone1.addEventListener('keydown', (e) => this.handleDropZoneKeydown(e, file1Input));
         dropZone1.addEventListener('dragover', (e) => this.handleDragOver(e, dropZone1));
         dropZone1.addEventListener('dragleave', (e) => this.handleDragLeave(e, dropZone1));
         dropZone1.addEventListener('drop', (e) => this.handleDrop(e, 1, dropZone1));
@@ -36,6 +37,7 @@ class HexCompareApp {
         
         file2Input.addEventListener('change', (e) => this.handleFileSelect(e, 2));
         dropZone2.addEventListener('click', () => file2Input.click());
+        dropZone2.addEventListener('keydown', (e) => this.handleDropZoneKeydown(e, file2Input));
         dropZone2.addEventListener('dragover', (e) => this.handleDragOver(e, dropZone2));
         dropZone2.addEventListener('dragleave', (e) => this.handleDragLeave(e, dropZone2));
         dropZone2.addEventListener('drop', (e) => this.handleDrop(e, 2, dropZone2));
@@ -52,6 +54,13 @@ class HexCompareApp {
         
         // 导出按钮
         document.getElementById('export-btn').addEventListener('click', () => this.exportReport());
+    }
+    
+    handleDropZoneKeydown(e, input) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            input.click();
+        }
     }
     
     handleDragOver(e, dropZone) {

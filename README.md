@@ -1,47 +1,51 @@
-## 关于
+# hex-diff
 
-我认为每一个人都需要一个简历网页以介绍自己，可以作为面试时的加分项，也可以放置在您的个人网站之中。
+纯前端的 HEX 文件比较工具，用于 MCU / 固件开发时快速定位两个烧录文件的差异。
 
-这是一款响应式炫酷而优雅的个人简历网页，电脑与手机均适用，无需联网，纯前端 HTML+CSS+JavaScript 实现，可用于个人简历、个人网站、个人简介或学习使用，可以通过配置文件自动生成属于你自己的网页。
+**在线使用：** https://rush-all.github.io/
 
-## 演示
+## 功能
 
-[网页演示地址](https://rush-all.github.io/)
+- 拖拽或点击上传两个文件（`.hex` / `.txt`）
+- 逐行对齐比较，按 **Intel HEX**、**Motorola S-Record**、通用十六进制三种格式解析
+- 差异行内做**字节级高亮**，直接看到哪个字节变了
+- 统计相同 / 差异 / 新增 / 删除行数与相似度
+- 支持「全部」/「仅差异」视图切换、一键导出文本报告
+- 全程在浏览器本地执行，**文件不会上传到任何服务器**
 
-在手机或平板或电脑上查看该网页。
+## 本地运行
+
+项目使用 ES Module，需通过 HTTP 访问（直接双击 `index.html` 会因为 CORS 无法加载模块）：
+
+```bash
+python -m http.server 8000
+# 或
+npx serve .
+```
+
+然后打开 http://localhost:8000
 
 ## 项目结构
-前往[happysnaker/Resume-Web-Page 项目仓库](https://github.com/happysnaker/Resume-Web-Page)clone 项目，保存在你自己的文件中。
 
-Resume 文件下：
+```
+index.html        页面结构（无框架，纯语义化标签）
+style.css         全部样式（CSS 变量 + Grid，深色终端主题）
+main.js           应用入口：事件绑定、文件读取调度、报告导出
+fileHandler.js    文件读取与行解析
+hexComparator.js  比较核心：逐行对齐 + 字节级差异提取
+uiController.js   视图更新：文件信息、统计、diff 渲染、过滤状态
+```
 
-- config 文件包含了项目的配置文件。
-- CSS 文件下 personal-info-main.css 为主要的 CSS 代码，personal-info-animate.css 为项目的动画 CSS 代码，其余 CSS 文件为引用库。
-- JS 文件下 personal-info-main.js 为主要的 JS 代码，其余 js 文件为引用库。
-- images 文件包含了可能用上的图片。
-- svg 文件下包含了一些图标。
-- index.html 为网页的入口。
+分层约定：`main.js` 只做流程编排，不碰 DOM 细节；DOM 操作统一收敛在 `uiController.js`；比较算法不依赖 DOM，便于单测。
 
-## 参阅
+## 支持的格式
 
-### 引用库
+| 格式 | 示例 | 说明 |
+| --- | --- | --- |
+| Intel HEX | `:10010000214601360121470136007EFE09D21901` | 按字节解析，跳过 `:` 校验位对齐 |
+| Motorola S-Record | `S1137AF00A0A0D0000000000000000000000000061` | 跳过类型与长度字段后按字节解析 |
+| 通用十六进制 | `00 01 02 0A FF` | 提取所有十六进制字符，两两成组 |
 
-[Bootstrap · The most popular HTML, CSS, and JS library in the world. (getbootstrap.com)](https://github.com/rush-all/rush-all.github.io.git)
+## License
 
-[AOS - Animate on scroll library (michalsnik.github.io)](http://michalsnik.github.io/aos/)
-
-[anime.js 官网\_免费、灵活的轻型 JavaScript 动画库 | animejs](https://www.animejs.cn/)
-
-[jQuery](https://jquery.com/)
-
-[![Gist Card](https://github-readme-stats.vercel.app/api/gist?id=bbfce31e0217a3689c8d961a356cb10d)](https://gist.github.com/Yizack/bbfce31e0217a3689c8d961a356cb10d/)
-
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=anuraghazra&hide_progress=true)
-
-### 其他
-
-[burc-li/timeLine: 纯 CSS 时间轴 (github.com)](https://github.com/burc-li/timeLine)
-
-[VincentGarreau/particles.js: A lightweight JavaScript library for creating particles (github.com)](https://github.com/VincentGarreau/particles.js)
-
-来源转载：如有影响 请联系我
+MIT
