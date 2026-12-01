@@ -1,182 +1,333 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>hex-diff · HEX 文件比较工具</title>
-    <meta name="description" content="纯前端的 HEX 文件比较工具，逐行 + 逐字节定位差异，支持 Intel HEX / Motorola S-Record，文件不上传服务器。">
-    <meta name="theme-color" content="#0b0e13">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e13'/%3E%3Cpath d='M11 10 L5 16 L11 22 M21 10 L27 16 L21 22 M18 8 L14 24' stroke='%233fb950' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="./style.css">
+    <title>曾纪平 · 前端开发工程师 | AI 应用前端</title>
+    <meta name="description" content="曾纪平，3.5 年前端开发工程师。2 年 AI 生成类产品前端（ChatPPT、UTalk）、1 年企业级中后台（腾讯考勤 SaaS、数字会务机酒系统）、半年 AI 办公助手质量工程。">
+    <meta name="author" content="曾纪平">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:title" content="曾纪平 · 前端开发工程师">
+    <meta property="og:description" content="3.5 年前端｜AI 应用前端 + 企业级中后台">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%233fb950' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./assets/site.css">
+    <script>
+        // 尽早应用主题，避免刷新闪烁
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (sysDark ? 'dark' : 'light');
+            } catch (e) { /* ignore */ }
+        })();
+    </script>
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
+<a class="skip" href="#main">跳到主要内容</a>
 
-<main class="shell">
-
-    <!-- ══════════ 头部 ══════════ -->
-    <header class="head">
-        <div class="term-bar">
-            <span class="dot dot-r"></span>
-            <span class="dot dot-y"></span>
-            <span class="dot dot-g"></span>
-            <span class="term-path">~/tools/hex-diff</span>
-            <span class="term-tag">zsh</span>
+<header class="hero">
+    <div class="wrap">
+        <div class="hero-top">
+            <p class="eyebrow">resume · 2026</p>
+            <button id="theme-btn" class="theme-btn" type="button" aria-label="切换主题">
+                <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4.2"/>
+                    <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>
+                </svg>
+                <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.4 8.4 0 1 0 10.5 10.5z"/>
+                </svg>
+            </button>
         </div>
 
-        <div class="head-body">
-            <div class="head-main">
-                <h1 class="title">
-                    <span class="prompt">$</span>hex<span class="accent">-</span>diff<span class="caret" aria-hidden="true"></span>
-                </h1>
-                <p class="subtitle">上传两个 HEX 文件，逐行对齐、逐字节高亮差异</p>
-            </div>
-            <ul class="badges">
-                <li>100% 本地执行</li>
-                <li>零依赖</li>
-                <li>Intel HEX / S-Record</li>
-            </ul>
+        <h1 class="name">曾纪平</h1>
+        <p class="role">
+            <span class="role-tag">前端开发工程师</span>
+            <span class="role-sep">/</span>
+            <span class="role-tag">AI 应用前端</span>
+            <span class="role-meta">3.5 年经验</span>
+        </p>
+
+        <p class="pitch">
+            2 年 AI 生成类产品前端，1 年企业级中后台，半年 AI 产品质量工程。
+            既能做 AI 产品的前端创新交互（流式渲染、指令集驱动、多模态输入），也能扛住企业系统的工程复杂度。
+        </p>
+
+        <ul class="contact">
+            <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6.5 3.5h3l1.6 4-2 1.4a12 12 0 0 0 5.9 5.9l1.4-2 4 1.6v3a1.6 1.6 0 0 1-1.7 1.6C10.6 18.4 5.6 13.4 4.9 5.2A1.6 1.6 0 0 1 6.5 3.5z"/></svg>
+                <a href="tel:19153884471">19153884471</a>
+            </li>
+            <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="M3.6 6.6 12 13l8.4-6.4"/></svg>
+                <a href="mailto:rush1327837564@gmail.com">rush1327837564@gmail.com</a>
+            </li>
+            <li>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.3c0 4.5 2.9 8.4 6.9 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9 9 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.3C22 6.6 17.5 2 12 2z"/></svg>
+                <a href="https://github.com/rush-all" target="_blank" rel="noopener">github.com/rush-all</a>
+            </li>
+            <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg>
+                深圳
+            </li>
+            <li class="contact-state">
+                <span class="dot"></span>
+                在职 · 2027.01 可到岗
+            </li>
+        </ul>
+
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="./resume.pdf" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 19h16"/></svg>
+                下载 PDF 简历
+            </a>
+            <a class="btn" href="./hex-diff/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></svg>
+                在线作品：hex-diff
+            </a>
         </div>
-    </header>
-
-    <!-- ══════════ 文件选择 ══════════ -->
-    <section class="panels" aria-label="选择比较文件">
-
-        <article class="card">
-            <div class="card-head">
-                <span class="card-idx">01</span>
-                <h2 class="card-title">FILE A</h2>
-                <span id="file1-status" class="status">未选择文件</span>
-            </div>
-
-            <div class="dropzone" id="drop-zone-1" role="button" tabindex="0" aria-label="选择或拖入第一个文件">
-                <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/>
-                    <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
-                </svg>
-                <p class="dz-main">拖拽文件到此处</p>
-                <p class="dz-sub">或点击选择 · <code>.hex</code> <code>.txt</code></p>
-            </div>
-            <input type="file" id="file1" accept=".hex,.txt" class="hidden">
-
-            <dl class="meta hidden" id="file1-info">
-                <div><dt>NAME</dt><dd id="file1-name">—</dd></div>
-                <div><dt>SIZE</dt><dd id="file1-size">—</dd></div>
-                <div><dt>LINES</dt><dd id="file1-lines">—</dd></div>
-            </dl>
-        </article>
-
-        <article class="card">
-            <div class="card-head">
-                <span class="card-idx">02</span>
-                <h2 class="card-title">FILE B</h2>
-                <span id="file2-status" class="status">未选择文件</span>
-            </div>
-
-            <div class="dropzone" id="drop-zone-2" role="button" tabindex="0" aria-label="选择或拖入第二个文件">
-                <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/>
-                    <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
-                </svg>
-                <p class="dz-main">拖拽文件到此处</p>
-                <p class="dz-sub">或点击选择 · <code>.hex</code> <code>.txt</code></p>
-            </div>
-            <input type="file" id="file2" accept=".hex,.txt" class="hidden">
-
-            <dl class="meta hidden" id="file2-info">
-                <div><dt>NAME</dt><dd id="file2-name">—</dd></div>
-                <div><dt>SIZE</dt><dd id="file2-size">—</dd></div>
-                <div><dt>LINES</dt><dd id="file2-lines">—</dd></div>
-            </dl>
-        </article>
-    </section>
-
-    <!-- ══════════ 操作 ══════════ -->
-    <div class="actions">
-        <button id="compare-btn" class="btn btn-primary" disabled>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 8h13m0 0-3-3m3 3-3 3"/><path d="M20 16H7m0 0 3-3m-3 3 3 3"/>
-            </svg>
-            <span>开始比较</span>
-        </button>
-        <button id="clear-btn" class="btn btn-ghost">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/><path d="M10 10v6M14 10v6"/>
-            </svg>
-            <span>清空重置</span>
-        </button>
     </div>
+</header>
 
-    <!-- ══════════ 统计 ══════════ -->
-    <section id="stats-section" class="panel hidden" aria-label="比较统计">
-        <div class="panel-head">
-            <h2 class="panel-title"><span class="hash">#</span> 比较统计</h2>
-            <div class="sim">
-                <span class="sim-label">相似度</span>
-                <div class="sim-track"><div id="similarity-bar" class="sim-fill" style="width:0%"></div></div>
-                <span id="similarity-value" class="sim-value">—</span>
-            </div>
-        </div>
+<nav class="nav" id="nav" aria-label="章节导航">
+    <div class="wrap nav-inner">
+        <a href="#about">简介</a>
+        <a href="#skills">技能</a>
+        <a href="#experience">工作经历</a>
+        <a href="#projects">项目</a>
+        <a href="#education">教育</a>
+    </div>
+</nav>
 
-        <div class="stats">
-            <div class="stat stat-same">
-                <span class="stat-k">same</span>
-                <strong id="same-lines" class="stat-v">0</strong>
-                <span class="stat-d">相同行</span>
-            </div>
-            <div class="stat stat-diff">
-                <span class="stat-k">diff</span>
-                <strong id="diff-lines" class="stat-v">0</strong>
-                <span class="stat-d">差异行</span>
-            </div>
-            <div class="stat stat-add">
-                <span class="stat-k">added</span>
-                <strong id="added-lines" class="stat-v">0</strong>
-                <span class="stat-d">新增行</span>
-            </div>
-            <div class="stat stat-del">
-                <span class="stat-k">removed</span>
-                <strong id="removed-lines" class="stat-v">0</strong>
-                <span class="stat-d">删除行</span>
-            </div>
-        </div>
+<main id="main" class="wrap">
+
+    <!-- ═════════ 简介 ═════════ -->
+    <section id="about" class="sec">
+        <h2 class="sec-title"><span class="hash">#</span> 个人简介</h2>
+        <p class="lead">
+            3.5 年前端经验：2 年 AI 生成类产品前端（ChatPPT、UTalk），1 年企业级中后台（腾讯考勤 SaaS、机酒会务系统，Vue3 + TS 主力），
+            半年 AI 办公助手（WorkBuddy）质量工程。熟悉大模型应用的前端落地（流式渲染、指令集驱动、多模态输入），
+            也熟悉企业系统的工程复杂度（RBAC 权限、审批流、复杂表单、批量导入导出、SSO）。
+            <strong>腾讯机酒会务系统提交量团队第一（占 40%）。</strong>
+        </p>
+        <ul class="facts">
+            <li><span class="facts-k">主力栈</span><span class="facts-v">Vue3 · TypeScript · Pinia · Vite</span></li>
+            <li><span class="facts-k">熟悉</span><span class="facts-v">React18 · Redux Toolkit · uni-app · 原生小程序</span></li>
+            <li><span class="facts-k">方向</span><span class="facts-v">AI 应用前端 / 企业级中后台</span></li>
+        </ul>
     </section>
 
-    <!-- ══════════ 结果 ══════════ -->
-    <section id="result-section" class="panel hidden" aria-label="详细比较结果">
-        <div class="panel-head">
-            <h2 class="panel-title"><span class="hash">#</span> diff 输出</h2>
-            <div class="toolbar">
-                <div class="seg" role="group" aria-label="显示过滤">
-                    <button id="show-all-btn" class="seg-btn">全部</button>
-                    <button id="show-diff-btn" class="seg-btn">仅差异</button>
+    <!-- ═════════ 技能 ═════════ -->
+    <section id="skills" class="sec">
+        <h2 class="sec-title"><span class="hash">#</span> 专业技能</h2>
+        <dl class="skills">
+            <div class="skill">
+                <dt>前端基础与框架</dt>
+                <dd>精通 HTML5 / CSS3（Flex、Grid、BFC）、深入 JS 底层（闭包、原型链、事件循环）；熟练 ES6+ 与模块化；TS（泛型、interface、enum、类型收窄）；Vue3（Composition API / Pinia / Router，理解 Proxy 响应式）、React18（Hooks、Redux Toolkit、路由鉴权）；Vite（自定义插件、多环境构建）、Webpack（Loader / Plugin）、Git Flow</dd>
+            </div>
+            <div class="skill">
+                <dt>企业级中后台</dt>
+                <dd>RBAC 多角色权限与菜单控制、审批流与状态机、复杂动态表单与字段联动、大数据量表格（分页 / 虚拟滚动 / 多维筛选）、Excel 批量导入导出（逐行错误回显）、SSO 单点登录与登录态透传</dd>
+            </div>
+            <div class="skill">
+                <dt>跨端与组件</dt>
+                <dd>uni-app 多端发布（H5 / 小程序 / App）、原生微信小程序（WXML / WXSS）；TDesign Vue Next、Antd、Element-Plus、Fusion、Arco Design 等组件库深度使用与二次封装；低代码拖拽组件库设计（复用率 90%）</dd>
+            </div>
+            <div class="skill">
+                <dt>AI 应用与工程化</dt>
+                <dd>LLM 流式输出接入（SSE / WebSocket）、打字机增量渲染、Markdown / 代码块安全渲染、指令集与 JSON Schema 驱动的结构化渲染、上下文裁剪与 Token 控制、中断 / 重试 / 超时兜底、多模态输入链路；Agent Skill 知识库设计、VLM + OCR 定位链路、AI 辅助用例生成与 CI 质量门禁</dd>
+            </div>
+        </dl>
+    </section>
+
+    <!-- ═════════ 工作经历 ═════════ -->
+    <section id="experience" class="sec">
+        <h2 class="sec-title"><span class="hash">#</span> 工作经历</h2>
+
+        <!-- 腾讯 -->
+        <article class="exp">
+            <header class="exp-head">
+                <div>
+                    <h3 class="exp-org">腾讯 <span class="exp-sub">（深圳博彦 · 驻场）</span></h3>
+                    <p class="exp-role">前端开发工程师</p>
                 </div>
-                <button id="export-btn" class="btn btn-sm">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M4 18v2h16v-2"/>
-                    </svg>
-                    <span>导出报告</span>
-                </button>
-            </div>
-        </div>
+                <time class="exp-date">2025.07 – 2026.12</time>
+            </header>
+            <p class="exp-sum">
+                服务 CSIG 智慧 HR 与腾讯云数字会务两条产品线，18 个月交付 3 个系统（考勤 SaaS、机酒会务、WorkBuddy AI 办公助手）；
+                前端部分累计 148 次提交、5.6 万行代码，并覆盖移动端与微信小程序。
+            </p>
 
-        <div class="diff-wrap">
-            <div id="comparison-result"></div>
-        </div>
+            <div class="proj">
+                <div class="proj-head">
+                    <h4 class="proj-name">数字会务 · 机酒预订与报价管理系统<span class="proj-flag">核心前端</span></h4>
+                    <time class="proj-date">2025.11 – 2026.06</time>
+                </div>
+                <p class="proj-stack">Vue3.5 · TypeScript · Pinia3 · Vue Router4 · TDesign Vue Next · Vite7 · Less</p>
+                <p class="proj-desc">面向腾讯内部大型会议的机票 / 酒店预订、报价与结算系统，覆盖 活动创建 → 嘉宾订房 → 采购协议价 → 报价审批 → 结算报表 全流程。</p>
+                <ul class="list">
+                    <li><b>团队主力前端</b>：提交量第一（87 次，占全组 40%），3.6 万行代码，独立承接报价管理、采购协议价、嘉宾订房三大核心模块</li>
+                    <li><b>报价与议价体系</b>：机酒报价单管理、采购协议价录入、议价发起与审批链路，支撑采购 / 销售 / 活动负责人多角色分权操作</li>
+                    <li><b>嘉宾订房全流程</b>：嘉宾批量导入、房间选择、活动与酒店联动（进入活动自动带出可选酒店），处理并发订房与房间余量一致性</li>
+                    <li><b>权限与存量改造</b>：打通企业 SSO / woa 单点登录与退出参数透传、按 role 控制酒店与报价可见范围；在 jQuery 与 Vue 共存的旧工程中完成机酒模块重绘与逻辑重构</li>
+                </ul>
+            </div>
+
+            <div class="proj">
+                <div class="proj-head">
+                    <h4 class="proj-name">智慧 HR · 考勤管理系统<span class="proj-flag">核心模块</span></h4>
+                    <time class="proj-date">2025.07 – 2026.04</time>
+                </div>
+                <p class="proj-stack">Vue3 · TypeScript · Pinia · TDesign Vue Next · Vue Router · Vite</p>
+                <p class="proj-desc">CSIG 内部员工考勤 SaaS，含档案、考勤设置、打卡、历史导入、外出、加班、流程审批、排班、统计、假期 10 大模块（3.3 万行）。</p>
+                <ul class="list">
+                    <li><b>假期域完整落地</b>：假期类型配置、假期总额度与额度规则、覆盖集团多套假期政策的动态表单</li>
+                    <li><b>外出规则、加班明细与考勤统计</b>：规则配置页、审批节点状态流转；统计详情支持组织 / 人员 / 时间多维筛选、分页与字段动态控制</li>
+                    <li><b>历史数据 Excel 批量导入</b>：逐行错误回显、模板校验、失败明细导出；沉淀 hooks / types / constants 分层约定 + vue-tsc 类型校验</li>
+                    <li><b>移动端与小程序</b>：uni-app 考勤代办中心多端路由与列表分页；机酒小程序订票详情、角色弹窗与 SSO 登录态接入</li>
+                </ul>
+            </div>
+
+            <div class="proj">
+                <div class="proj-head">
+                    <h4 class="proj-name">WorkBuddy（AI 办公助手）质量工程与研发效能</h4>
+                    <time class="proj-date">2026.06 – 2026.12</time>
+                </div>
+                <p class="proj-stack">Python · deeptest-driver · OCR / VLM · CI</p>
+                <p class="proj-desc">面向 C 端的 LLM 办公助手（原生 APP + 微信小程序双端），覆盖 AI 对话创作、模板生成、产物、资料库、定时任务、专家 / 技能。</p>
+                <ul class="list">
+                    <li>负责 AI 对话、模板内容生成、产物、资料库、定时任务 5 个核心模块的双端自动化与质量保障：4 个月 429 次提交（团队第二）、3.2 万行代码，维护 965 条用例基线</li>
+                    <li>针对大模型输出非确定性设计判定方法：「生成中 → 已完成」过程态双判据 + 产物落盘校验 + 超时中断兜底，把「AI 是否真的产出」变为机器可判定</li>
+                    <li>落地「命名坐标库 > OCR > VLM」三级降级定位链路，解决小程序端控件树不可见、弹层遮挡等场景</li>
+                    <li>参与 Agent Skill 知识库与规则引擎建设（将编码规范、页面契约、UI 手册结构化以约束 AI 生成代码），维护 12 份 UI 手册</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- 阿里 -->
+        <article class="exp">
+            <header class="exp-head">
+                <div>
+                    <h3 class="exp-org">阿里巴巴 <span class="exp-sub">（易宝信息科技 · 驻场）</span></h3>
+                    <p class="exp-role">前端开发工程师 · Lazada 营销端 + AI 客服</p>
+                </div>
+                <time class="exp-date">2025.04 – 2025.06</time>
+            </header>
+            <p class="proj-stack">React18 · TypeScript · Fusion · Redux · React Router · Axios · Reselect · Sass</p>
+            <ul class="list">
+                <li>独立承接营销域（预算 / 优惠券 / 邮费）页面开发、后端联调与上线，短周期内按期交付；负责 App 端页面与登录态设计</li>
+                <li>参与 AI 客服模块开发：对接大模型会话流式响应，实现发货信息、订单交易类消息卡片渲染与快捷操作入口</li>
+            </ul>
+        </article>
+
+        <!-- 字节 -->
+        <article class="exp">
+            <header class="exp-head">
+                <div>
+                    <h3 class="exp-org">字节跳动 <span class="exp-sub">（亿达信息科技 · 驻场）</span></h3>
+                    <p class="exp-role">前端开发工程师 · 飞书多维表格</p>
+                </div>
+                <time class="exp-date">2024.07 – 2025.03</time>
+            </header>
+            <p class="proj-stack">React · TypeScript · Redux · redux-saga · React Router · Axios · University · Less</p>
+            <ul class="list">
+                <li>负责多维表格视图、字段、插件模块需求开发与缺陷闭环，oncall 支撑真实企业用户问题</li>
+                <li>完成客户端一级入口（新建多维表格）需求，打通客户端到 Web 的跳转与状态同步；修复客户端内 Base 页面缺陷与 iOS 端适配兼容问题</li>
+                <li>参与业务 / 研发流程工具开发（多维表格插件、Faster 视图工具）；建立 bug doc 复盘机制</li>
+            </ul>
+        </article>
+
+        <!-- 必优 -->
+        <article class="exp">
+            <header class="exp-head">
+                <div>
+                    <h3 class="exp-org">珠海必优科技有限公司</h3>
+                    <p class="exp-role">Web 前端开发（实习）</p>
+                </div>
+                <time class="exp-date">2022.09 – 2024.06</time>
+            </header>
+            <p class="exp-sum">
+                负责 ChatPPT、UTalk 两款 AI 生成类产品的前端开发（见下方项目）；另参与韦尼克管理平台（React + Antd + TS 后台）、
+                yoo 简历生成系统（Vue3 + Element-Plus）与电商小程序（Vant）开发；参与公司前端规范制定。
+            </p>
+        </article>
     </section>
 
-    <!-- ══════════ 页脚 ══════════ -->
-    <footer class="foot">
-        <p>
-            <span class="ok">✓</span> 解析与比较全部在浏览器内完成，文件不会上传到任何服务器
-        </p>
-        <p class="foot-dim">
-            hex-diff · vanilla JS ·
-            <a href="https://github.com/rush-all/rush-all.github.io" target="_blank" rel="noopener">github</a>
-        </p>
-    </footer>
+    <!-- ═════════ 项目 ═════════ -->
+    <section id="projects" class="sec">
+        <h2 class="sec-title"><span class="hash">#</span> 项目经历</h2>
+
+        <article class="card">
+            <div class="card-head">
+                <h3 class="card-title">ChatPPT · AI 生成 PPT</h3>
+                <span class="card-tag">350+ 指令集</span>
+            </div>
+            <p class="proj-stack">React18 · Element · Redux Toolkit · Axios · Sass · ECharts</p>
+            <p class="proj-desc">国内 AI 生成 PPT 产品，自然语言指令生成与修改 PPT，支持导出 WPS / Word 并作为插件嵌入 WPS。</p>
+            <ul class="list">
+                <li><b>AI 对话生成主链路</b>：对接大模型流式接口，实现对话消息增量渲染（打字机 + Markdown / 代码块安全渲染），支持生成中打断、重试与超时兜底</li>
+                <li><b>350+ 指令集前端落地</b>：将模型返回的结构化 JSON 映射为幻灯片元素（文字 / 图片 / 视频 / 风格 / 页面），指令解析与渲染解耦，新增指令只需扩 Schema 不改渲染层</li>
+                <li><b>对话式改稿</b>：按 diff 局部重渲染避免整篇重排；虚拟滚动 + React.memo + 图片懒加载指令，长文档滚动 FPS 15 → 55+</li>
+            </ul>
+        </article>
+
+        <article class="card">
+            <div class="card-head">
+                <h3 class="card-title">UTalk · AI 演示文稿 / 深度阅读</h3>
+                <span class="card-tag">Vue3</span>
+            </div>
+            <p class="proj-stack">Vue3 · TypeScript · Pinia · Arco Design · WebSocket · fullpage.js</p>
+            <p class="proj-desc">同一份 AI 数据支持三种视角（树形脑图 / PPT 页面 / 深度阅读）切换，对标 Gamma、Tome。</p>
+            <ul class="list">
+                <li><b>可视化拖拽组件库</b>：设计并实现可拖拽编辑组件库，业务侧复用率 90%</li>
+                <li><b>AIChat 指令对话流程</b>：指令式生成流程 + 文字 / 图片 / 代码块 / 表格元素编辑；负责全局国际化、全量路由配置与页面基础渲染层</li>
+                <li><b>质量与性能</b>：落地 Vitest（覆盖率 20% → 85%+），迭代 Bug 减少 35%；修复响应式监听失效，内存下降约 70%</li>
+            </ul>
+        </article>
+
+        <article class="card">
+            <div class="card-head">
+                <h3 class="card-title">hex-diff · HEX 文件比较工具</h3>
+                <span class="card-tag card-tag-link"><a href="./hex-diff/">在线体验 →</a></span>
+            </div>
+            <p class="proj-stack">Vanilla JS · ES Module · CSS Grid · 零依赖</p>
+            <p class="proj-desc">给 MCU / 固件开发用的文件差异工具：拖拽两个 .hex 文件，逐行对齐 + 字节级高亮差异，支持 Intel HEX / Motorola S-Record / 通用十六进制，全程浏览器本地执行不上传服务器。</p>
+            <ul class="list">
+                <li><b>分层设计</b>：main.js 只做流程编排，DOM 收敛在 uiController，比较算法（hexComparator）不依赖 DOM，便于单测</li>
+                <li><b>实现细节</b>：Intel HEX / S-Record 按字节解析后做位置级 diff，差异字节红底高亮；含相似度统计与报告导出</li>
+            </ul>
+        </article>
+    </section>
+
+    <!-- ═════════ 教育 ═════════ -->
+    <section id="education" class="sec">
+        <h2 class="sec-title"><span class="hash">#</span> 教育背景</h2>
+        <div class="edu">
+            <div>
+                <h3 class="edu-school">湖南应用技术学院</h3>
+                <p class="edu-major">物联网工程 · 本科</p>
+            </div>
+            <time class="exp-date">2019.09 – 2023.06</time>
+        </div>
+        <p class="edu-course">主修：前端开发、计算机网络、C / C++、数据结构与算法、Java</p>
+    </section>
 </main>
 
-<script type="module" src="./main.js"></script>
+<footer class="foot">
+    <div class="wrap">
+        <p class="foot-main">
+            <span class="ok">✓</span> 本站纯静态、零依赖，托管于 GitHub Pages
+        </p>
+        <p class="foot-dim">
+            © 2026 曾纪平 ·
+            <a href="mailto:rush1327837564@gmail.com">邮箱</a> ·
+            <a href="https://github.com/rush-all" target="_blank" rel="noopener">GitHub</a> ·
+            <a href="./resume.pdf" target="_blank" rel="noopener">PDF 简历</a>
+        </p>
+    </div>
+</footer>
+
+<script src="./assets/site.js" defer></script>
 </body>
 </html>
